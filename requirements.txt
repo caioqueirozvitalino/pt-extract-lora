@@ -6,3 +6,4 @@ trl
 bitsandbytes
 accelerate
 anthropic
+pytest

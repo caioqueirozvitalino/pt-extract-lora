@@ -29,8 +29,11 @@ def norm(field, v):
         return None
     if field == "intent":
         return str(v).strip().lower()
+    s = str(v).replace("R$", "").strip()
+    if "," in s:  # Brazilian format: "1.200,50" -> "1200.50"
+        s = s.replace(".", "").replace(",", ".")
     try:
-        x = float(str(v).replace("R$", "").replace(",", ".").strip())
+        x = float(s)
     except ValueError:
         return str(v)
     return round(x, 2) if field == "valor" else int(x)
