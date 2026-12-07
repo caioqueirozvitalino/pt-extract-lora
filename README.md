@@ -9,15 +9,25 @@ Fine-tuning a small open LLM with QLoRA to turn Portuguese customer-service mess
 
 ## Results
 
-**Preliminary run** (17 Nov 2026): 10 hand-written test messages, 1,500 template-generated training examples, 2 epochs, Colab L4. With only 10 test examples one message = 10 points, so these numbers are a smoke test, not a result.
+Run of 7 Dec 2026: Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps, 3.4 min, eval loss 0.106), Colab A100. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
 
-| model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency | cost / 1k req |
-|---|---|---|---|---|---|---|---|---|
-| Qwen2.5-1.5B-Instruct (zero-shot) | 100% | 80% | 90% | 100% | 90% | 70% | 1.32 s | — |
-| + QLoRA (r=16) | 100% | 90% | 100% | 100% | 90% | 80% | 2.19 s | — |
-| commercial API | | | | | | | | |
+**Real complaints (161, ConsumerBR)**: the main result.
 
-Training: 170 steps in ~4 min, eval loss 0.106. Latency is higher with the LoRA adapter because it isn't merged into the base weights yet.
+| model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (zero-shot) | 99.4% | 46.6% | 87.0% | 94.4% | 98.1% | 34.8% [27–42%] | 1.30 s |
+| + QLoRA (r=16), merged | 100% | 56.5% | 93.8% | 96.9% | 96.3% | 50.9% [43–59%] | 0.97 s |
+
+The exact-match intervals do not overlap: on real text the fine-tuned model is clearly better on exact match (+16.1 points), even though it never saw a real complaint in training. Not every field improved: `dia_vencimento` dipped from 98.1% to 96.3%. It also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for the fine-tuned one.
+
+**Hand-written messages (10)**: a smoke test only, one message = 10 points.
+
+| model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (zero-shot) | 100% | 80% | 90% | 100% | 90% | 70% [40–90%] | 1.36 s |
+| + QLoRA (r=16), merged | 100% | 90% | 100% | 100% | 90% | 80% [50–100%] | 1.07 s |
+
+Commercial API baseline: not run yet (needs an API key).
 
 ## What I found
 
@@ -80,12 +90,17 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 ## Known issues
 
-- Training needs an Ampere-or-newer GPU (L4, A100). On a T4, current `trl` fails with a bf16 kernel error.
+- Training needs an Ampere-or-newer GPU (L4, A100). On a T4, current `trl` fails with a bf16 kernel error. Colab Pro does not always have an L4 free; it then silently falls back to a T4, so check the runtime before training (the 7 Dec run used an A100).
 - Colab's preinstalled `torchao` is too old for `peft`; the notebook uninstalls it.
 
 ## Error analysis
 
-<!-- 5–10 misses from results/errors.md and what pattern they show -->
+Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets):
+
+- **`outro` is almost never recovered.** Base model: 0 of 37 correct, spread over `contestar_cobranca` (12), `cancelar` (11), `consultar_saldo` (6) and `segunda_via` (5); fine-tuned: 1 of 37. Fine-tuning did not fix this, and a likely reason is that the template training data has only four tiny `outro` messages ("qual o horário de atendimento?"), unlike real `outro` complaints. It is the biggest single source of error and the first thing to change in the training data.
+- **Disputes read as cancellations.** `contestar_cobranca` predicted as `cancelar`: 24 times for the base model, 13 after fine-tuning.
+- **Fine-tuning over-uses `segunda_via`.** Correct `segunda_via` went from 1 to 8 of 11, but 15 `outro` complaints became `segunda_via` (5 for the base model). Several `outro` complaints in the set ask for a copy of a contract or card, which the labelling rules count as `outro`; this suggests the model may be cueing on the words "segunda via" regardless of what is being copied.
+- **Amounts are easy here.** ConsumerBR masks most numbers (in a sample of the corpus, 1,184 money amounts were masked and 30 visible), so the field scores mostly measure whether the model leaves `null` alone.
 
 ## How I used AI
 
@@ -93,6 +108,7 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 ## What's next
 
-- Merge and quantize the adapter, serve with vLLM, measure throughput and cost per request.
+- Quantize the merged model, serve it with vLLM, measure throughput and cost per request.
+- Training data with real-looking `outro` and dispute-vs-cancel cases (`--mode llm`), then re-run the real test set.
 - Real-world-style data: harder, longer, multi-intent messages.
 - …
