@@ -48,9 +48,8 @@ class HFBackend:
 
             self.model = PeftModel.from_pretrained(self.model, adapter)
             if merge:
-                if load_4bit:
-                    raise SystemExit("--merge needs the full-precision base model; drop --load-4bit")
-                # Fold the LoRA weights into the base model: same outputs, no adapter overhead.
+                # Fold the LoRA weights into the bf16 base: no adapter overhead at inference.
+                # Outputs can shift slightly (rounding), so check accuracy with and without --merge.
                 self.model = self.model.merge_and_unload()
         self.model.eval()
 
@@ -94,6 +93,8 @@ def main():
     ap.add_argument("--price-in", type=float, default=0.0)
     ap.add_argument("--price-out", type=float, default=0.0)
     args = ap.parse_args()
+    if args.merge and (args.backend != "hf" or not args.adapter or args.load_4bit):
+        ap.error("--merge needs --backend hf, an --adapter and an unquantized base (no --load-4bit)")
 
     if args.backend == "hf":
         run = HFBackend(args.model, args.adapter, args.load_4bit, args.merge)

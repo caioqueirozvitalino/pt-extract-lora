@@ -17,7 +17,7 @@ One JSON object per line:
 | `intent` | what the customer wants | one of the six below; pick the main request |
 | `valor` | an amount of money **the request is about** | reais as a number, to the cent: `"1,2k"` → `1200.0`, `"dois mil"` → `2000.0`, `"89,90"` → `89.9` |
 | `parcelas` | number of installments asked for | integer: `"6x"`, `"seis vezes"` → `6` |
-| `dia_vencimento` | the day of the month the customer wants or mentions as the due day | integer 1–31; a full date (`"10/03"`) → `10` |
+| `dia_vencimento` | the day of the month the customer wants or mentions as the due day | integer 1–31; a full date (`"10/03"`) → `10`; if an old and a new due day both appear, the requested one wins; relative dates (`"ontem"`, `"semana que vem"`) → `null` |
 
 Use `null` whenever the message does not say it. Never infer.
 
@@ -46,5 +46,5 @@ If two readings are reasonable, add `"note": "..."` to the line, saying which re
 
 - every intent at least 15 times
 - about a third with traps
-- about half with at least one field missing
+- among `renegociar` and `segunda_via` messages, about half missing at least one of their fields
 - real-world style: slang, typos, voice-to-text errors, long rambling messages, amounts written out in words

@@ -43,7 +43,8 @@ def bootstrap_ci(flags, n_boot=2000, seed=0):
     rng = random.Random(seed)
     n = len(flags)
     means = sorted(sum(rng.choices(flags, k=n)) / n for _ in range(n_boot))
-    return means[int(0.025 * n_boot)], means[int(0.975 * n_boot) - 1]
+    lo = int(0.025 * n_boot)
+    return means[lo], means[n_boot - 1 - lo]
 
 
 def score(gold_rows, pred_rows):
