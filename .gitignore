@@ -3,3 +3,6 @@ __pycache__/
 outputs/
 *.safetensors
 .ipynb_checkpoints/
+work/
+# rebuilt locally from ConsumerBR, texts are not redistributed
+data/test_real.jsonl

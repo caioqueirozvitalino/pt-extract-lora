@@ -177,6 +177,78 @@ def test_numbers_present():
     assert generate_data.numbers_present("quero parcelar R$ 1.200,50 em 6x", label) is False
 
 
+# ---------- real_data: committed labels for the ConsumerBR test set ----------
+
+
+def test_real_labels_integrity():
+    rows = [json.loads(l) for l in (ROOT / "data" / "real_labels.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(rows) >= 100
+    assert len({r["id"] for r in rows}) == len(rows) == len({r["ID"] for r in rows})
+    for r in rows:
+        assert set(r) <= {"id", "ID", "label", "note"}  # complaint texts are never committed
+        assert isinstance(r["ID"], str)
+        assert set(r["label"]) == set(schema.FIELDS) and r["label"]["intent"] in schema.INTENTS
+        assert '"' not in r.get("note", "")  # notes never quote the complaint
+
+
+def _tiny_corpus(tmp_path):
+    import csv as _csv
+    import io as _io
+    import zipfile as _zip
+
+    buf = _io.StringIO()
+    w = _csv.writer(buf)
+    w.writerow(["ID", "empresa", "reclamacao_labeled"])
+    w.writerow(["a1", "Banco X", "preciso da segunda via do boleto, nao chegou no email"])
+    w.writerow(["a2", "Padaria", "o pao estava frio e ninguem resolveu o problema"])
+    w.writerow(["a3", "Banco X", "quero parcelar a divida do cartao em 6 vezes"])
+    path = tmp_path / "ConsumerBR.zip"
+    with _zip.ZipFile(path, "w") as z:
+        z.writestr("ConsumerBR.csv", buf.getvalue())
+    return path
+
+
+def _run(argv):
+    import real_data
+
+    old = sys.argv
+    sys.argv = ["real_data.py", *argv]
+    try:
+        real_data.main()
+    finally:
+        sys.argv = old
+
+
+def test_real_data_select_and_build(tmp_path):
+    corpus = _tiny_corpus(tmp_path)
+    out = tmp_path / "work" / "cand.jsonl"  # parent folder does not exist yet
+    _run(["select", "--zip", str(corpus), "--out", str(out), "--min-len", "10"])
+    cands = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()]
+    assert {c["ID"] for c in cands} == {"a1", "a3"}  # the bakery is not a finance company
+
+    labels = tmp_path / "labels.jsonl"
+    labels.write_text(json.dumps({"id": "r001", "ID": "a3", "label": {"intent": "renegociar", "valor": None, "parcelas": 6, "dia_vencimento": None}}) + "\n", encoding="utf-8")
+    built = tmp_path / "test_real.jsonl"
+    _run(["build", "--zip", str(corpus), "--labels", str(labels), "--out", str(built)])
+    row = json.loads(built.read_text(encoding="utf-8"))
+    assert row["id"] == "r001" and "parcelar" in row["message"]
+
+    labels.write_text(json.dumps({"id": "r001", "ID": "missing", "label": {}}) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        _run(["build", "--zip", str(corpus), "--labels", str(labels), "--out", str(built)])
+
+
+def test_real_data_buckets():
+    import real_data
+
+    assert real_data.bucket_of("preciso da segunda via do boleto") == "segunda_via"
+    assert real_data.bucket_of("quero parcelar a divida") == "renegociar"
+    assert real_data.bucket_of("quanto eu devo hoje?") == "consultar_saldo"
+    assert real_data.bucket_of("quero cancelar o plano") == "cancelar"
+    assert real_data.bucket_of("cobranca indevida na fatura") == "contestar_cobranca"
+    assert real_data.bucket_of("vcs abrem sabado?") == "outro"
+
+
 # ---------- (6) data/test.jsonl ----------
 
 

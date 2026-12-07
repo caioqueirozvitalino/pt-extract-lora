@@ -38,6 +38,20 @@ These numbers stay out of the label:
 - the day the customer **gets paid** (`"recebo dia 5"`) is not `dia_vencimento`, unless they ask for that day as the due date
 - a past payment the customer mentions as context, when the request is about something else
 
+## Real complaints (ConsumerBR)
+
+`data/real_labels.jsonl` labels real Consumidor.gov.br complaints. Same rules, plus:
+
+- Anonymisation tags (`[NOME]`, `[DATA]`, `[MASCARADO]`, `[ORGANIZACAO]`) are not values. A masked amount or day is `null`: the text does not contain it.
+- Complaints are often long and mix several issues. Label the main request, the thing the customer wants done.
+- A complaint that only reports a problem with no clear request about a debt or bill is `outro`.
+- `segunda_via` is only for bills, boletos and payment codes. A copy of a contract, card or insurance policy is `outro`.
+- An explicit request to cancel a service, card, loan or account is `cancelar`, even when the customer says they never agreed to it. Without that request, an unrecognised contract or charge is `contestar_cobranca`.
+- A complaint about a cancellation fine, after the customer has already cancelled, is `contestar_cobranca`.
+- Being charged for a time-barred ("prescrita") debt, or for someone else's debt, is `contestar_cobranca`.
+- A complaint only about the customer's name staying on a credit-bureau list (Serasa, SPC, SCR) after paying is `outro`.
+- Near-duplicate template texts (the same complaint filed for several banks) are kept once.
+
 ## Ambiguous cases
 
 If two readings are reasonable, add `"note": "..."` to the line, saying which reading you chose and why. Ambiguous examples are fine, but they must be labelled the same way every time.

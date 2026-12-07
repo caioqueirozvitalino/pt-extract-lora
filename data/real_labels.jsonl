@@ -1,0 +1,161 @@
+{"id": "r001", "ID": "64ec04e264d1a355d4bff452f1bcfa7bbc537223c3fd4da7420b873ebd8fd743", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r002", "ID": "ca455b143448454def63973d167c9a764ef67f333397d0f0f092c2209bb341dd", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r003", "ID": "57157081b8d4cdfa84411f90c91f77805bbdee1801b8381bebbe7bd1b2f5b63d", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r004", "ID": "1f3a12b09ca634d9cd3344a3c9ec2ade6e64b0f943604b460da81d67d59fbf3f", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r005", "ID": "27861282e154388ff39ed427f71a17cc6c1d6b96dab17b0a780cbbc8bdfba043", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r006", "ID": "a32636adbc51be9eed917601c09bc1439178c738e2ffc1b2293d8d9108459a8b", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r007", "ID": "7fd792a9e30abe7e8ae72d7c26797b2654e360380dd7674b7466c2793359f733", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r008", "ID": "77a8ccf0a90c873b04f9f3ce7f4bcd02e4f6c30feb78b0291c947001ef25fad1", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r009", "ID": "6f7367182b839f2095338d71de7bba9a45ea5eb51f7c786e830d06a4d7a9108e", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r010", "ID": "138428c3f445011b146a8cc8ca585f8624c1b1fa99c7be9e099bdb89665e4d7c", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r011", "ID": "34296ef8b454911c7a3041dcc962ff3736978f088b3d7ff2f2ec9b956279fc27", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r012", "ID": "52ec9b462b36d0d888ae233173a4fc574d94abcadfbf81f143458751425b5b37", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r013", "ID": "e2395fcb1403342fc2ee0f8b097db19b2d1d26f56c3ef2b53066f7973e8ed58a", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r014", "ID": "6103bb1186f841e6026f89e115c26439a9d580d2a89d73a48d4f67cd1112f18d", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r015", "ID": "22cf67bf74af6266ebd2d7ae525081c7603d86383dad72d3beeab53b434361a8", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r016", "ID": "d86f8da4df166baead2b30721b421e729aff4a9e5a6ddb74cd72e965cfb4b2c7", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r017", "ID": "967b71590f3af76e8ddd1045d0085d5e174402bddcd9fe950e2870239f1956f8", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r018", "ID": "a5796fd09d8d4cd469f2a6ddaded467143030a6810cf2597fe6de46eadeb6d89", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r019", "ID": "f993a98410fb7484f4a1d0903ecb4df3be301f01679c5918eea31e7628aba229", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r020", "ID": "4f0acff5fa02dbe54dd1a7590fbb1bfcd6f08c1fb0c6b449b866abe57111f531", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r021", "ID": "3ad01c04432ba9b0c63dea2e4b41cea243e35c02be3c1845dbe1cb26c96a0ca6", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r022", "ID": "1bc68c0e1c9cedabc9c6016a7de9a06400d69f45efa7bc62d393d46d644479c5", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "wants a boleto it cannot generate, not a dispute of the amount"}
+{"id": "r023", "ID": "a41e003fe84769d432ddfb0b6016b8e99377860d5aebcaf07f1c4c3bc4ed7d3e", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r024", "ID": "958a1e180e76fbfc9f3418accdf92d15a58f1267f03a03edf7cb20d5413d884b", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r025", "ID": "0c8430f1390bf1b9c80b3af6276e58c8c3737948f2dd3f49e6919096359f5ebc", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r026", "ID": "89a910aadd595d23f20fc5c3063ca4e38251c540485a79cf21dd437164313ec1", "label": {"intent": "segunda_via", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r027", "ID": "bfd1a79c24f04dd49bc582d53d9c46155f4aa2a4bdc42b0474e684ad3e03d347", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r028", "ID": "dfa990fe31bd526f9781812f50f32beab29698d5c4dc0dcdc6ec827f9b72f2d2", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r029", "ID": "a22dbba041dbe20f97a178a88d4d276bfa1bf4954a61a5b1404db4f5f7bc7cfd", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r030", "ID": "b185e8cfb7af994810e6cedd97d9f573a184b617224a4852d64c5bbff625d685", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r031", "ID": "5aad143c5589a5c37e1a88f7ef1d91749cbfaacba224c79cce3e08e47bdb2067", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r032", "ID": "e7f874e1cb9ddf487771f2e59b73062b0442baec6535d3e5974637138639aaca", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r033", "ID": "c43d1d42b4474bad85dbfda3f101b507d7de099df6015a44684ba5a363ea2964", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r034", "ID": "a35da043de44940d35807a835025e3f9a64569c087007d1d047a0921352470aa", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r035", "ID": "329977b652da895fdbf1fcab97c036dd6d83480cfbcbf81d94feb7b49b5d29fc", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r036", "ID": "fd7c11802f4eab2d3861fee22ed7b2d4c07fffa5e93c9e23fc76a5f4a73f147e", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r037", "ID": "c9f913e20e0e99796404e89f7bcf3c41894d8338ba8420ee3859af6d1aa77337", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r038", "ID": "e65e603ce59b288c82efdc5b3799b56054a3f66065e430d80e754ae964ccae17", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r039", "ID": "32ad907ef80ddd1e121fff6d83c327cfe47dc49eb4dcdebe2bcda9736130d737", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r040", "ID": "c14468e01acc16f7dfcb0725e68c96093e2337d2faa857ff372f02076762a425", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r041", "ID": "9e0a1a105afac6448d266fa13736059a0c0cc7ce9f0d04c5dfdd038b1e029de3", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r042", "ID": "d092704e5db8af792ed6c7f9f41b6abb695df7918a5b68066510030a434d6e65", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r043", "ID": "c8daa3b519aa0e3fd77aa4fcb39d96f3fd8b64ba27ffeb5d584096b4bf16b807", "label": {"intent": "renegociar", "valor": null, "parcelas": 1, "dia_vencimento": null}, "note": "a single payment counts as 1 installment"}
+{"id": "r044", "ID": "a03ee80fb0f7b8801cc1127d43327eeda7f2635b6718b9df8f094e00ae88644c", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r045", "ID": "5c117790dfa3a23a719ec6f413f03f6e17822b9d0ea15b773802b1fc29a8c2cb", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r046", "ID": "85c3b6bff0aacf9b3f4dfda2982cc570b134c4739a746e55db735fb36b039c00", "label": {"intent": "renegociar", "valor": 9000.0, "parcelas": null, "dia_vencimento": null}, "note": "approximate debt amount, written in words"}
+{"id": "r047", "ID": "9079843c79286060cfe74578fc39186a3bdb1bf8e0c05f2241f1577292797435", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "a lower bound on the amount is not the amount"}
+{"id": "r048", "ID": "5a45ca6ac2d0ffd8233d84e91737ba4b52ea2fdca503848ee03b08dfc0acdce3", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r049", "ID": "2367b73eefaf75f6e466a43dcfec67cd3ec8950a7b5d581e97bad27d6f5d6056", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r050", "ID": "7fe82b6ecae07b07023400ebf4b8bc2c2930c10cdf3c0a2687a92c871d9a2425", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "cannot get the outstanding balance"}
+{"id": "r051", "ID": "554a2df32cbf855061b66833cbe45c4e0bb1c559a2428154f5c6e591af7e84a5", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r052", "ID": "c26fcce14e2c16d9856b7a39ab9659ddbead77423cdec69d9dd7dacd42c98172", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r053", "ID": "af4c2356b4c2fb206f7679fd898dd4798a25bff2040c2fcd53df7d02a2ed0daf", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r054", "ID": "d9557fa6fe49af13fe307ea86f4cff47cc5b8f2025c87c6eeb1a00ede73c2f4a", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r055", "ID": "853f2f79cb9c2c9977f6461331a31e705bd60a0269b2f8b5b1f84043836e0fb9", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r056", "ID": "08c94f143fdadf6ffff08987bc6a33c396119521814b28b5965a92826f68bb9c", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r057", "ID": "7a1dcb9a5b8f21e27ba695cd63a8cef3960993d114088f62e9f69051bd74732d", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r058", "ID": "198fef94bc48858f139f8f7fbad6dda01a0f08cc4eb3284904c722ceef08b435", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r059", "ID": "a0e3d29d75572a88bab12991abd48f996cd6de2b203a6d02e3ce4c423fb2dc53", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r060", "ID": "bc4dc4ba8947420114514a6cdc42a29c2e34eca6bcb4a12f15215d7131abd697", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r061", "ID": "8b0bcd123bb318093f39381c821227c66f97468ca11acfe9da37a15d51c4947a", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r062", "ID": "d0fce992ef42cbda83fb9bf23eef8aa77b2dcbc951733bca2b84f6e62baa262d", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r063", "ID": "8aa8b04471d74550b6b481398a34d735ffa296e2052e2412799d3ab2b6ab69fc", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r064", "ID": "820056152fd493be6bb56cac296a6bfba74f374624c992069f3a3e669b0dcbc7", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r065", "ID": "24eeb0d336f97254d9fec3f0bdbc479e4d66348bf77d46f9acbd1ec1d43a41bd", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r066", "ID": "ba24a2b8406042368ad72028a03b6e0a80bee2588d89525edad93f993f597c9a", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r067", "ID": "2ab93156828f7b3c4222ec1d061a1d90637cead918403e2764a4f89668196c0b", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r068", "ID": "b3061aa77f89ea7bbc80285e2e9be0623cc1e27bfcf682d96899bf24cda7b9f8", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r069", "ID": "9d4e8abf774c97252e94a1a7292f110a0317a6f533927f0ebfe5b1b4f0f3ff73", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r070", "ID": "7c58877790d418f0018a1b6e15aa213c9132caf57640a501ccc47fecc6a55237", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r071", "ID": "da25d85bb9df9580343b187c07d9ce5072271e888ff83742d1f72a0e4e4ec45d", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r072", "ID": "5634844c6e8f0b9f7cc7ee9d0cce93759b0dbc484e8ed98525644531ff5df323", "label": {"intent": "renegociar", "valor": null, "parcelas": 2, "dia_vencimento": null}, "note": "a down payment plus at most 2 installments: labelled 2"}
+{"id": "r073", "ID": "c65fa120173f9526500bd5583f0007c7a8645f04da4a1196d84c0ae6d93df4c4", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r074", "ID": "f7d564f1a6f60e7f49016a2030806ce024ee9a36837bde78fda160e5f45e2b15", "label": {"intent": "renegociar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r075", "ID": "7892f4f5e5a6bed87d2369ad75c5bf23b4d8c18a895007ee68308d7c85c698a3", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r076", "ID": "dde9a763306bece546bae1decfeeb683e5e622dd3f0dde5bc2129ca0d745c7c8", "label": {"intent": "consultar_saldo", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r077", "ID": "37538ba6407ea740c010aa502a336c2de810011ac74ccd37260ff7ac30c65877", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r078", "ID": "3ee950f093959ac4c26b69539789a3ab1df8a1b48262d7ad246569e6b38ef163", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r079", "ID": "bccc68d5bd1b0507ba6eae19e0f353f9dc24776040dd7893cf45d8c28c7c4cc6", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r080", "ID": "f1c8c56d6d69dff8fefabdec9c3e200bc43bda9f49a7bca796fb8cbcf6210c68", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "explicit cancel request wins (LABELING.md)"}
+{"id": "r081", "ID": "e5eee2890a5619cc841a21199e18fc80804a9d3ad661be841203d909e39f2c6c", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r082", "ID": "b91072ee1eec8a65610dd8750cf6b06c18965c8bf44b5843d8c6918eaa70c3a6", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r083", "ID": "d2ede901511212a15a9f2f28c85889314296e7c611e36b9c4d0276c941d69957", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r084", "ID": "914197d53f4bc5bde2e9d4c2dbba0fd9d67d49a424778b7d8edfba07bc12d627", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r085", "ID": "1edab6bf998df04529ca23b18c878e1f5ff3d8e2d6ea7d4760490ad401201423", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "complains about the cancellation fine"}
+{"id": "r086", "ID": "5b4552154bc2bcd8aca62e616a9829079ab51ba6fbd0d3be58a1aa14badb7ffa", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r087", "ID": "5f279e77af19ca5bdad81b22a2a3274615260aeea39e3ae0f41cb0c098852a84", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r088", "ID": "cfb28e8adb0afbb4d7ff3b1e2d0a2dcbd0cdc696030dfeabd741eef6a3468919", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r089", "ID": "1a2518244b74ac6f61d6ed82c4979a89e023b35dc8ce51d4160bc0a5b5ac2091", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r090", "ID": "f1c03f43c78d62d7cf37006a182778248922c9702177dd8a414196c2d875e232", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r091", "ID": "ff7ca51faab19cb5b87fc873e7d5701e7415fdbf5665cf8046544b4bb886ad8b", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r092", "ID": "e95a2f06f6d2abe4ba270adedf4652107093faf2035c6915babd1b0b51ba5520", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r093", "ID": "bd51fc68ffd615208d56bf58085858e487b4b9c57724c58daa84400dc125ebc8", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r094", "ID": "4ce4b4774e071f5cb631d71cbbc23c673afa3ec5857df4249da79e231c80cc7a", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r095", "ID": "7bea2bb040e937ee945dfd08c68f00e86c49e90f95f115c8e8b45ecef43762fe", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r096", "ID": "ee699dda0a9950c31ec80ed29351d2b769535ca799e1c6aa7dd0edb3d3755962", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r097", "ID": "c45cd7e8db8b7e8837a0a34cff77c0c9af35b4e8fd6f706b7c966fd2a1119837", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "complains about the cancellation fine"}
+{"id": "r098", "ID": "9beeec7034b19f5e930e050d165bf2b2140eb96d5ff894bfc6687eb7e6f9f79d", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r099", "ID": "a657b9ac62c677b8f71223602db5fb0bbcc8dd0cc89551623bf61d959d239aad", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r100", "ID": "b399634c351d49a2bf685a2bb83582103ceeee1ea2d0832360924f4e1639b315", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r101", "ID": "74cf58cacb6365f71c59f19b420d33490fe646325010a880b628815fad466f01", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r102", "ID": "a9624243e962a790f0013ecf7691187f281f388e369ee3bfeef9b089e8394e2f", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r103", "ID": "4eed9588bd03c6157f890040ebb1c41695d5e03091f70d3c1db288df72d9032c", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r104", "ID": "57ee6ef437af265896c56977f8cae9cf1f624df4f87161facb2f4d8fbcedffd6", "label": {"intent": "cancelar", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r105", "ID": "79918045a35fe988d2b13118be2092b9126b7e8ea10e7642754ad94e24155104", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "complains about the cancellation fine"}
+{"id": "r106", "ID": "4c9c559d69bc3b4ea2d241f560ae706fc1839f53d9c5c7f27ca88f92030e87ff", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r107", "ID": "9e66de36a3a92314bb85b348461c7d5285f220048d1915ab8b19a82e2bfc3962", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r108", "ID": "2a83b07efb10fc3365ffef7cb39c48d14394155349064e5f12948db3b369515f", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r109", "ID": "9769f25dc5aa101fe8774c802cfdb257cbbd0c9f274932865f49b455eee59e75", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r110", "ID": "fc16aa837d88eba8e42a620fd1a80455a1f5ae42b4388ec011509fa56b81a018", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r111", "ID": "bf8b6d3a592662f4c5b3013d7444ee29997025507dd3aca6bddaa5dfeb0f3514", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "someone else's debt"}
+{"id": "r112", "ID": "66412adedbb6e15ba7146ba15efcab32703e00a64308e5323834beb81cdc2bc3", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r113", "ID": "0dcb1f0007f2a3d5968b0cc5de3dd2dd97dd83939ba45e4e1b52bc81860e4e22", "label": {"intent": "contestar_cobranca", "valor": 1100.0, "parcelas": null, "dia_vencimento": null}, "note": "a year and a card count are traps; the due date gives a month only"}
+{"id": "r114", "ID": "d2bc0e82de5b54c4c3f6225b40fdc75b9a2f5454380dd0265fa6a8ac29842a89", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r115", "ID": "044d2e75a98c56ffd921b6aa49c7a9d2f8d6da65f89d737a39722fdc0269d8ea", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r116", "ID": "c1327bb4a5318c44c7bcecdece69766299416d76f48d3b6452122d84fdb96eb6", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r117", "ID": "0f5ab4316df2f968a3680a8c655edf01a59588b259141b267af44e6faef4a652", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r118", "ID": "f4689fb3c5b65fcd62c39b8fd56de97c12b0ce30ff226515bb0bd7780ce0f317", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r119", "ID": "bc0452cc36fa9512d5eb43015be2b92f81fc5341545be8f4213e3eb01d3568a8", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r120", "ID": "acb17c3e7a149b286b92a5b8d737b80fddd830d6383a8f716a4864e3a03bd375", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "time-barred debt"}
+{"id": "r121", "ID": "7741265b4b9e07f4566c32416e01f62625469049eaf71b9a3f3b6c47766cdbda", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "unrecognised card, no cancel request"}
+{"id": "r122", "ID": "08ea819c941b9d3013519c2813af7de70e3dad6bf103ba370bd370290fd909ad", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r123", "ID": "7cbebc657263270525c043b135af72c7d930e1400b0fb1caedc00d5777e7479a", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r124", "ID": "504465f749dc7c9cbe439bf61801be6a424047d0c81afb044c35634d2a94aeab", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "someone else's debt"}
+{"id": "r125", "ID": "20e848e82c538a51ebc6f0fa9530915b19a1f0cc77fc2ac355eac5967bc422c7", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "someone else's debt"}
+{"id": "r126", "ID": "fcf69acb5579f218d8500e33d6fa544ace8abe35b11813f11691013f30918da1", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r127", "ID": "393b367cab3c596abbc8117880414ba4672c61f512471fb43a6c9148b3826f6b", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "someone else's debt"}
+{"id": "r128", "ID": "dc3d813d8ab92ee514f652b4e56b6afb236067d2b82a72c92f401523c80c711e", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r129", "ID": "81665c1f5efc3b8583cc6fbb42ea435bba0ca6e945188e61fec3b19bbd7eb6e8", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r130", "ID": "1790afb910dafada9b872f58b0ee1d9b99bb36a9c6bf0d11d33e88e3584905ef", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r131", "ID": "72b82da5eb50fe8518b35085a44018bf0a99fe90ec5d8732b45cdf5c3b45b181", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r132", "ID": "ba3d5080cd0ccf26f3713bc8d1e23ef1de8669ab231b8510048daf27857853ea", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r133", "ID": "43e4dde4618e9aca323d025078a471e9a202a0eddcbb887c60d863f542164665", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r134", "ID": "ad39b0a0ca23f9bf45df1f22eabaaec7e32f5387a808825032a3641793836f17", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "unrequested loan, no cancel request"}
+{"id": "r135", "ID": "11b09c5e27ea8685f38405815b26e0422381cf0a97186b1813a9f5c0e470c840", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r136", "ID": "c9635d0434092c0bc42ff52addda598f6143b989c95560df7040233ba1481546", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r137", "ID": "96818d8c6d4d43bcabe482858b8bfc62d413cf30324cbb2395d62cbad545557b", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r138", "ID": "b15a31023d26e48977722faf9aacc6bb20a697d00ca0a00c8e62f3f81dbf6f7c", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r139", "ID": "3939f3014ec1296af4a590760a7eb6d03de6efb88a854488b65bf067e40fc3a2", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r140", "ID": "508ca4f8c86627b3a449862bfbbcd69a22ca6fecbd9a489911cf39de9afc4ab4", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r141", "ID": "98415995da8d7f698cc93e7c32e371ea1ec033630fe86534c2e75d598975dfac", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r142", "ID": "091c7ba65ecf116038f4eeba4699577851ca6e7e60e723c57ffb2724adf68010", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r143", "ID": "4ea5dc4d06c40f7e2c849180cae68cf2a87c8b530ba2ae55ab7151314f83807f", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r144", "ID": "a5aabaf2dd9ae95d978cc8cbd7c0eb146a9a7bbd9a3f0be8c753a4a079e640d6", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r145", "ID": "de0d07dfcf0bbc07c11c6eb045612f67ca97f1ed15cb596d83cc6f2dcd56851e", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r146", "ID": "458667b61cbd051b3ba8ddb9d277039d1728d4f8bc0df22de027989da9cea282", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r147", "ID": "71f800379008f47af7ba077b839633eaaf3619bb969c249c9f9b7e2fc54830e2", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r148", "ID": "1d7cb67095fe5790c3728f7cc4bb0497170b247fdbeb00609a2902362bdd063f", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "disputes a rising monthly fee"}
+{"id": "r149", "ID": "894054c6f2a7856de53d72ff3ecada728397d5176a129d35daf013c7e890d583", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r150", "ID": "6b6f256e1f09f4c17864dcdaf4c30ef2bf935bd67e06840ff657f0d9b63be57c", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r151", "ID": "475f676d7a8034b5497ecd7a43a1d94a8b773d3ddc39be8c7d7379b12d9b58c7", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r152", "ID": "7a8ee3b464e0ef63d712680c35ba942ca7428f52dddf75417e820f951f2d4b67", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}, "note": "credit-bureau listing only"}
+{"id": "r153", "ID": "59cb006be2bb9f92ca0ffabb2b1c220a75cf712a424d752fe402eea250b4f9b2", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r154", "ID": "301ae89bbfcfe6c2f62d6fc1dd7c2598e4a10db77bdb7ff849b3483efb3f0b2b", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r155", "ID": "eb34ccdf40e0972d76aaea6855806d92843ded43b7cef8c5b3549870a71e5b38", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r156", "ID": "79083492ed15630f07f34976465ccd7eb68b261b72b9948fc57f903f23f4de3f", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r157", "ID": "b1b06497b60377f19df77f92fc6770ecdb532d335ecbee0ed5bc53ff73dd8d97", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r158", "ID": "e30144749e4ac279b059a1fa37052f15c836cf3bcf78ee60a734b55fa840da00", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r159", "ID": "ec7b976b8bcd1971965771c294aa1acecd6e226ce9fd75ede6b764d57ece64bb", "label": {"intent": "contestar_cobranca", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r160", "ID": "19c7820c87e5e419f796c5c7e584a8a876555294b3e3fcfa20d99b42b80c8a1f", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}
+{"id": "r161", "ID": "ae8b2ab779f76ac86ec23487df1be12491f9c2b80cb8d9c8b6426a65c112b876", "label": {"intent": "outro", "valor": null, "parcelas": null, "dia_vencimento": null}}

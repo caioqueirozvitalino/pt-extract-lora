@@ -23,6 +23,29 @@ Training: 170 steps in ~4 min, eval loss 0.106. Latency is higher with the LoRA 
 
 <!-- 3–5 bullets. What improved, what didn't, one surprise. -->
 
+## Test sets
+
+| set | size | what it is | in the repo |
+|---|---|---|---|
+| `data/test.jsonl` | 10 (growing to ~150) | short WhatsApp-style messages, written by hand, with traps | full text |
+| `data/real_labels.jsonl` | 161 | real complaints from [ConsumerBR](https://zenodo.org/records/18022568) (Consumidor.gov.br, 2021–2025) about banks, cards, collection agencies, telecom and utilities | IDs and labels only |
+
+The second set tests distribution shift. The model is trained on short synthetic chat messages and then tested on real, longer, formal complaints written by real customers. Its intents are unbalanced: 67 `contestar_cobranca`, 37 `outro`, 20 `renegociar`, 18 `cancelar`, 11 `segunda_via`, 8 `consultar_saldo`.
+
+How the real set was built (`src/real_data.py`):
+
+- 180 candidates drawn with a fixed seed, 30 per keyword bucket, from complaints of 40–500 characters. The keywords only spread the sample; the imbalance above appeared at labelling (many keyword matches turned out to be disputes), so it does not reflect Consumidor.gov.br as a whole.
+- 13 near-duplicate template texts or complaints too vague to label were dropped first, leaving 167.
+- The 167 were labelled independently by two LLMs, Claude and Gemini, using `data/LABELING.md`. No human labelled this set. Intent agreement before adjudication: 87.4%, Cohen's kappa 0.83. Field agreement looks near-perfect (166/167 on `valor`), but that is mostly because masked numbers make most fields `null`.
+- Claude adjudicated the 22 disagreements against the written rules: 6 truly ambiguous complaints were dropped, leaving 161. Adjudicated items carry a `note`.
+- ConsumerBR masks most numbers as `[MASCARADO]`, so most amounts are `null` on this set: it mainly measures intent, and whether the model invents values that are not in the text.
+
+Source and licence: Duarte, Giacomin, Bispo, Silva, Pereira and Pappa, *ConsumerBR: A Large-Scale Corpus of Consumer Complaints in Brazilian Portuguese*, PROPOR 2026 ([paper](https://aclanthology.org/2026.propor-1.66/)). The Zenodo record lists CC BY 4.0; the paper describes the release as for research use. To respect both, the complaint texts are not redistributed here. To rebuild the file locally, download `ConsumerBR.zip` from Zenodo, then:
+
+```bash
+python src/real_data.py build --zip ConsumerBR.zip --labels data/real_labels.jsonl --out data/test_real.jsonl
+```
+
 ## Setup
 
 ```bash
