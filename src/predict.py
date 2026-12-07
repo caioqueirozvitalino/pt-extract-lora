@@ -9,6 +9,7 @@ Usage:
       --test data/test.jsonl --out results/pred_base.jsonl
   python src/predict.py --backend hf --model Qwen/Qwen2.5-1.5B-Instruct --adapter outputs/lora \
       --test data/test.jsonl --out results/pred_lora.jsonl
+  # add --merge to fold the adapter into the base weights before timing
   python src/predict.py --backend anthropic --model claude-haiku-5-5 \
       --test data/test.jsonl --out results/pred_api.jsonl
 """
@@ -28,7 +29,7 @@ def load_jsonl(path):
 
 
 class HFBackend:
-    def __init__(self, model_name, adapter=None, load_4bit=False):
+    def __init__(self, model_name, adapter=None, load_4bit=False, merge=False):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -46,6 +47,11 @@ class HFBackend:
             from peft import PeftModel
 
             self.model = PeftModel.from_pretrained(self.model, adapter)
+            if merge:
+                if load_4bit:
+                    raise SystemExit("--merge needs the full-precision base model; drop --load-4bit")
+                # Fold the LoRA weights into the base model: same outputs, no adapter overhead.
+                self.model = self.model.merge_and_unload()
         self.model.eval()
 
     def __call__(self, message):
@@ -81,6 +87,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--adapter", default=None, help="path to a LoRA adapter (hf backend only)")
     ap.add_argument("--load-4bit", action="store_true")
+    ap.add_argument("--merge", action="store_true", help="merge the adapter into the base weights (fair latency)")
     ap.add_argument("--test", default="data/test.jsonl")
     ap.add_argument("--out", required=True)
     # USD per million tokens, for the cost column. Check current pricing; leave 0 for local models.
@@ -89,7 +96,7 @@ def main():
     args = ap.parse_args()
 
     if args.backend == "hf":
-        run = HFBackend(args.model, args.adapter, args.load_4bit)
+        run = HFBackend(args.model, args.adapter, args.load_4bit, args.merge)
     else:
         run = AnthropicBackend(args.model)
 
