@@ -1,0 +1,9 @@
+{
+  "_note": "Numbers copied from the Colab run of 2026-12-07 (A100). exact match in %, 95% bootstrap interval.",
+  "runs": [
+    {"set": "Real complaints (n=161)", "model": "Qwen2.5-1.5B zero-shot", "exact": 34.8, "lo": 27, "hi": 42},
+    {"set": "Real complaints (n=161)", "model": "+ QLoRA (v1 data)", "exact": 50.9, "lo": 43, "hi": 59},
+    {"set": "Hand-written (n=10)", "model": "Qwen2.5-1.5B zero-shot", "exact": 70, "lo": 40, "hi": 90},
+    {"set": "Hand-written (n=10)", "model": "+ QLoRA (v1 data)", "exact": 80, "lo": 50, "hi": 100}
+  ]
+}

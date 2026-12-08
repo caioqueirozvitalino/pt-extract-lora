@@ -7,3 +7,4 @@ bitsandbytes
 accelerate
 anthropic
 pytest
+matplotlib

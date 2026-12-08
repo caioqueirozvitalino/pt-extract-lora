@@ -13,6 +13,11 @@ Fine-tuning a small open LLM with QLoRA to turn Portuguese customer-service mess
 
 Run of 7 Dec 2026: Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps, 3.4 min, eval loss 0.106), Colab A100. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.png">
+  <img alt="Exact match with 95% intervals. Real complaints: zero-shot 34.8% (27-42%), QLoRA 50.9% (43-59%). Hand-written: zero-shot 70% (40-90%), QLoRA 80% (50-100%)." src="docs/results-light.png">
+</picture>
+
 **Real complaints (161, ConsumerBR)**: the main result.
 
 | model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency |
