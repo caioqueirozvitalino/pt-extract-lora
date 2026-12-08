@@ -11,7 +11,7 @@ Fine-tuning a small open LLM with QLoRA to turn Portuguese customer-service mess
 
 ## Results
 
-Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps), Colab A100. Two versions of the training data: **v1** (run of 7 Dec 2026, eval loss 0.106) and **v2** (run of 8 Dec 2026, eval loss 0.234 on its own, harder validation split), see [Training data v1 → v2](#training-data-v1--v2). The 8 Dec run re-ran the base model and re-trained v1 on the same GPU and got the same base scores and the same v1 eval loss, so the rows are comparable. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
+Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps), Colab A100. Two versions of the training data: **v1** (run of 7 Dec 2026, eval loss 0.106) and **v2** (run of 8 Dec 2026, eval loss 0.234 on its own, harder validation split), see [Training data v1 → v2](#training-data-v1--v2). The 8 Dec run re-ran the base model and re-trained v1 on the same GPU type and reproduced the same base accuracy scores and the same v1 eval loss, so the accuracy columns are comparable across the two runs (v1's test predictions were not re-run). Latencies come from separate sessions and vary by about 0.04 s between them, so small latency differences mean nothing. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.png">
@@ -26,7 +26,7 @@ Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2
 | + QLoRA (r=16), merged, v1 data | 100% | 56.5% | 93.8% | 96.9% | 96.3% | 50.9% [43–59%] | 0.97 s |
 | + QLoRA (r=16), merged, v2 data | 100% | 65.8% | 95.7% | 98.8% | 98.1% | 62.1% [55–70%] | 0.93 s |
 
-With v1 data the exact-match intervals already do not overlap the base model's: on real text the fine-tuned model is clearly better (+16.1 points), even though it never saw a real complaint in training. v2 data adds another +11.2 points (see the caveat below). With v1, not every field improved: `dia_vencimento` dipped from 98.1% to 96.3% (back to 98.1% with v2). The v1 model also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for the fine-tuned one.
+With v1 data the exact-match intervals already do not overlap the base model's: on real text the fine-tuned model is clearly better (+16.1 points), even though it never saw a real complaint in training. v2 data reaches +11.2 points above v1, but the v1 and v2 intervals overlap, so that gain is suggestive rather than established (see also the caveat below). With v1, not every field improved: `dia_vencimento` dipped from 98.1% to 96.3% (back to 98.1% with v2). The v1 model also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for v1 (not yet counted for v2).
 
 **Hand-written messages (10)**: a smoke test only, one message = 10 points.
 
@@ -45,7 +45,7 @@ The error analysis below showed the v1 model almost never recognised `outro`, an
 - about 20 kinds of off-topic requests, and look-alikes that are **not** `segunda_via` under the labelling rules (copy of a contract, card or insurance policy)
 - longer complaint-style messages with numbers that are not fields (protocol numbers, years, "recebo dia 5", a past payment)
 - disputes that mention cancelling, and cancellations that mention not recognising a charge
-- the same keywords (serasa, seguro, boleto, empréstimo) under several intents, so no single word gives the answer away
+- the same keywords (serasa, seguro, boleto, empréstimo) under several intents, so those keywords alone don't give the intent away (other words, like "multa" or "código de barras", still belong to one intent, as they do in real complaints)
 
 Gemini reviewed the templates twice against `data/LABELING.md` and found real problems (broken sentences, single-intent keyword shortcuts), which were fixed before training. `--templates v1` still produces byte-identical v1 data.
 
@@ -118,9 +118,9 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 ## Error analysis
 
-Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets):
+**v1 data only** (run of 7 Dec 2026; the v2 breakdown is still to do). Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets):
 
-- **`outro` is almost never recovered.** Base model: 0 of 37 correct, spread over `contestar_cobranca` (12), `cancelar` (11), `consultar_saldo` (6) and `segunda_via` (5); fine-tuned: 1 of 37. Fine-tuning did not fix this, and a likely reason is that the template training data has only four tiny `outro` messages ("qual o horário de atendimento?"), unlike real `outro` complaints. It is the biggest single source of error and the first thing to change in the training data.
+- **`outro` is almost never recovered.** Base model: 0 of 37 correct, spread over `contestar_cobranca` (12), `cancelar` (11), `consultar_saldo` (6) and `segunda_via` (5); fine-tuned: 1 of 37. Fine-tuning on v1 did not fix this, and a likely reason is that v1's template training data had only four tiny `outro` messages ("qual o horário de atendimento?"), unlike real `outro` complaints. It was the biggest single source of error, and the reason for v2.
 - **Disputes read as cancellations.** `contestar_cobranca` predicted as `cancelar`: 24 times for the base model, 13 after fine-tuning.
 - **Fine-tuning over-uses `segunda_via`.** Correct `segunda_via` went from 1 to 8 of 11, but 15 `outro` complaints became `segunda_via` (5 for the base model). Several `outro` complaints in the set ask for a copy of a contract or card, which the labelling rules count as `outro`; this suggests the model may be cueing on the words "segunda via" regardless of what is being copied.
 - **Amounts are easy here.** ConsumerBR masks most numbers (in a sample of the corpus, 1,184 money amounts were masked and 30 visible), so the field scores mostly measure whether the model leaves `null` alone.
