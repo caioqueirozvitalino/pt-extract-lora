@@ -11,11 +11,11 @@ Fine-tuning a small open LLM with QLoRA to turn Portuguese customer-service mess
 
 ## Results
 
-Run of 7 Dec 2026: Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps, 3.4 min, eval loss 0.106), Colab A100. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
+Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2 epochs (170 steps), Colab A100. Two versions of the training data: **v1** (run of 7 Dec 2026, eval loss 0.106) and **v2** (run of 8 Dec 2026, eval loss 0.234 on its own, harder validation split), see [Training data v1 → v2](#training-data-v1--v2). The 8 Dec run re-ran the base model and re-trained v1 on the same GPU and got the same base scores and the same v1 eval loss, so the rows are comparable. The adapter is merged into the base weights before timing (`--merge`). Brackets give a 95% bootstrap interval for exact match.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.png">
-  <img alt="Exact match with 95% intervals. Real complaints: zero-shot 34.8% (27-42%), QLoRA 50.9% (43-59%). Hand-written: zero-shot 70% (40-90%), QLoRA 80% (50-100%)." src="docs/results-light.png">
+  <img alt="Exact match with 95% intervals. Real complaints: zero-shot 34.8% (27-42%), QLoRA v1 data 50.9% (43-59%), QLoRA v2 data 62.1% (55-70%). Hand-written: zero-shot 70% (40-90%), QLoRA v1 80% (50-100%), QLoRA v2 90% (70-100%)." src="docs/results-light.png">
 </picture>
 
 **Real complaints (161, ConsumerBR)**: the main result.
@@ -23,18 +23,33 @@ Run of 7 Dec 2026: Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated t
 | model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency |
 |---|---|---|---|---|---|---|---|
 | Qwen2.5-1.5B-Instruct (zero-shot) | 99.4% | 46.6% | 87.0% | 94.4% | 98.1% | 34.8% [27–42%] | 1.30 s |
-| + QLoRA (r=16), merged | 100% | 56.5% | 93.8% | 96.9% | 96.3% | 50.9% [43–59%] | 0.97 s |
+| + QLoRA (r=16), merged, v1 data | 100% | 56.5% | 93.8% | 96.9% | 96.3% | 50.9% [43–59%] | 0.97 s |
+| + QLoRA (r=16), merged, v2 data | 100% | 65.8% | 95.7% | 98.8% | 98.1% | 62.1% [55–70%] | 0.93 s |
 
-The exact-match intervals do not overlap: on real text the fine-tuned model is clearly better on exact match (+16.1 points), even though it never saw a real complaint in training. Not every field improved: `dia_vencimento` dipped from 98.1% to 96.3%. It also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for the fine-tuned one.
+With v1 data the exact-match intervals already do not overlap the base model's: on real text the fine-tuned model is clearly better (+16.1 points), even though it never saw a real complaint in training. v2 data adds another +11.2 points (see the caveat below). With v1, not every field improved: `dia_vencimento` dipped from 98.1% to 96.3% (back to 98.1% with v2). The v1 model also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for the fine-tuned one.
 
 **Hand-written messages (10)**: a smoke test only, one message = 10 points.
 
 | model | valid JSON | intent | valor | parcelas | dia_venc. | exact match | p50 latency |
 |---|---|---|---|---|---|---|---|
 | Qwen2.5-1.5B-Instruct (zero-shot) | 100% | 80% | 90% | 100% | 90% | 70% [40–90%] | 1.36 s |
-| + QLoRA (r=16), merged | 100% | 90% | 100% | 100% | 90% | 80% [50–100%] | 1.07 s |
+| + QLoRA (r=16), merged, v1 data | 100% | 90% | 100% | 100% | 90% | 80% [50–100%] | 1.07 s |
+| + QLoRA (r=16), merged, v2 data | 100% | 90% | 100% | 100% | 100% | 90% [70–100%] | 1.07 s |
 
 Commercial API baseline: not run yet (needs an API key).
+
+## Training data v1 → v2
+
+The error analysis below showed the v1 model almost never recognised `outro`, and v1's template data had only four tiny `outro` messages. v2 (`src/generate_data.py`, `--templates v2`, now the default) adds:
+
+- about 20 kinds of off-topic requests, and look-alikes that are **not** `segunda_via` under the labelling rules (copy of a contract, card or insurance policy)
+- longer complaint-style messages with numbers that are not fields (protocol numbers, years, "recebo dia 5", a past payment)
+- disputes that mention cancelling, and cancellations that mention not recognising a charge
+- the same keywords (serasa, seguro, boleto, empréstimo) under several intents, so no single word gives the answer away
+
+Gemini reviewed the templates twice against `data/LABELING.md` and found real problems (broken sentences, single-intent keyword shortcuts), which were fixed before training. `--templates v1` still produces byte-identical v1 data.
+
+**Caveat:** v2 was written after looking at the errors on this same real test set. No complaint text was copied, but the categories were chosen to fix the errors seen there, so the v2 score is somewhat optimistic. A clean test of v2 needs complaints it was not designed against (see What's next).
 
 ## What I found
 
@@ -73,8 +88,8 @@ cp .env.example .env   # add your key if you use the llm generator or API baseli
 ## How to run
 
 ```bash
-# 1. training data (synthetic)
-python src/generate_data.py --mode llm --n 1500 --out data/train.jsonl
+# 1. training data (synthetic): v2 templates by default, --templates v1 for the first run, --mode llm needs an API key
+python src/generate_data.py --mode template --n 1500 --out data/train.jsonl
 
 # 2. baselines
 python src/predict.py --backend hf --model Qwen/Qwen2.5-1.5B-Instruct --out results/pred_base.jsonl
@@ -97,7 +112,8 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 ## Known issues
 
-- Training needs an Ampere-or-newer GPU (L4, A100). On a T4, current `trl` fails with a bf16 kernel error. Colab Pro does not always have an L4 free; it then silently falls back to a T4, so check the runtime before training (the 7 Dec run used an A100).
+- Training needs an Ampere-or-newer GPU (L4, A100). On a T4, current `trl` fails with a bf16 kernel error. Colab Pro does not always have an L4 free; it then silently falls back to a T4, so check the runtime before training (the 7 and 8 Dec runs used an A100).
+- Colab drops the runtime, and every file on it, if the browser loses its connection for a while (it happened twice on 8 Dec, once mid-run). Results that only exist in the notebook output are lost with it.
 - Colab's preinstalled `torchao` is too old for `peft`; the notebook uninstalls it.
 
 ## Error analysis
@@ -116,6 +132,8 @@ Intent errors on the 161 real complaints, counted from the prediction files (no 
 ## What's next
 
 - Quantize the merged model, serve it with vLLM, measure throughput and cost per request.
-- Training data with real-looking `outro` and dispute-vs-cancel cases (`--mode llm`), then re-run the real test set.
+- Per-intent breakdown for v2 on the real set (the run that would have printed it lost its runtime), to check whether `outro` itself improved.
+- Label a fresh, held-out slice of ConsumerBR, so changes to the training data are judged on complaints they were not designed against.
+- LLM-written training data (`--mode llm`) as a v3, compared on that held-out slice.
 - Real-world-style data: harder, longer, multi-intent messages.
 - …

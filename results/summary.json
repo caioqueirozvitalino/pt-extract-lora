@@ -1,9 +1,47 @@
 {
-  "_note": "Numbers copied from the Colab run of 2026-12-07 (A100). exact match in %, 95% bootstrap interval.",
+  "_note": "Exact match in %, 95% bootstrap interval. v1 rows: Colab A100 run of 2026-12-07. v2 rows: Colab A100 run of 2026-12-08 (base scores reproduced exactly).",
   "runs": [
-    {"set": "Real complaints (n=161)", "model": "Qwen2.5-1.5B zero-shot", "exact": 34.8, "lo": 27, "hi": 42},
-    {"set": "Real complaints (n=161)", "model": "+ QLoRA (v1 data)", "exact": 50.9, "lo": 43, "hi": 59},
-    {"set": "Hand-written (n=10)", "model": "Qwen2.5-1.5B zero-shot", "exact": 70, "lo": 40, "hi": 90},
-    {"set": "Hand-written (n=10)", "model": "+ QLoRA (v1 data)", "exact": 80, "lo": 50, "hi": 100}
+    {
+      "set": "Real complaints (n=161)",
+      "model": "Qwen2.5-1.5B zero-shot",
+      "exact": 34.8,
+      "lo": 27,
+      "hi": 42
+    },
+    {
+      "set": "Real complaints (n=161)",
+      "model": "+ QLoRA (v1 data)",
+      "exact": 50.9,
+      "lo": 43,
+      "hi": 59
+    },
+    {
+      "set": "Real complaints (n=161)",
+      "model": "+ QLoRA (v2 data)",
+      "exact": 62.1,
+      "lo": 55,
+      "hi": 70
+    },
+    {
+      "set": "Hand-written (n=10)",
+      "model": "Qwen2.5-1.5B zero-shot",
+      "exact": 70,
+      "lo": 40,
+      "hi": 90
+    },
+    {
+      "set": "Hand-written (n=10)",
+      "model": "+ QLoRA (v1 data)",
+      "exact": 80,
+      "lo": 50,
+      "hi": 100
+    },
+    {
+      "set": "Hand-written (n=10)",
+      "model": "+ QLoRA (v2 data)",
+      "exact": 90,
+      "lo": 70,
+      "hi": 100
+    }
   ]
 }
