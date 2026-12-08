@@ -59,10 +59,10 @@ Gemini reviewed the templates twice against `data/LABELING.md` and found real pr
 
 | set | size | what it is | in the repo |
 |---|---|---|---|
-| `data/test.jsonl` | 10 (growing to ~150) | short WhatsApp-style messages, written by hand, with traps | full text |
+| `data/test.jsonl` | 10 | short WhatsApp-style messages, written by hand, with traps: a smoke test only | full text |
 | `data/real_labels.jsonl` | 161 | real complaints from [ConsumerBR](https://zenodo.org/records/18022568) (Consumidor.gov.br, 2021–2025) about banks, cards, collection agencies, telecom and utilities | IDs and labels only |
 
-The second set tests distribution shift. The model is trained on short synthetic chat messages and then tested on real, longer, formal complaints written by real customers. Its intents are unbalanced: 67 `contestar_cobranca`, 37 `outro`, 20 `renegociar`, 18 `cancelar`, 11 `segunda_via`, 8 `consultar_saldo`.
+No public set of real Brazilian debt-collection chat messages exists (real ones are private customer data; the Portuguese sets found online are machine-translated or LLM-generated), so the real complaints are the main test. The second set tests distribution shift. The model is trained on short synthetic chat messages and then tested on real, longer, formal complaints written by real customers. Its intents are unbalanced: 67 `contestar_cobranca`, 37 `outro`, 20 `renegociar`, 18 `cancelar`, 11 `segunda_via`, 8 `consultar_saldo`.
 
 How the real set was built (`src/real_data.py`):
 

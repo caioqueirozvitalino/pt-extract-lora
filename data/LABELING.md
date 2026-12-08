@@ -56,7 +56,7 @@ These numbers stay out of the label:
 
 If two readings are reasonable, add `"note": "..."` to the line, saying which reading you chose and why. Ambiguous examples are fine, but they must be labelled the same way every time.
 
-## Mix to aim for (~150 messages)
+## Mix to aim for (if the hand-written set grows)
 
 - every intent at least 15 times
 - about a third with traps
