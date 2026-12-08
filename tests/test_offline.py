@@ -193,6 +193,10 @@ def test_templates_v2_cover_every_intent_and_extend_v1():
     for intent, v1 in generate_data.TEMPLATES.items():
         assert generate_data.TEMPLATES_V2[intent][: len(v1)] == v1
     assert len(generate_data.TEMPLATES_V2["outro"]) >= 15
+    for intent, fields in generate_data.FIELDS_BY_INTENT.items():
+        if "dia_vencimento" in fields:
+            assert intent in generate_data.DUE_PHRASES
+    assert set(generate_data.TRAP_CONTEXTS) == set(schema.INTENTS)
 
 
 # ---------- real_data: committed labels for the ConsumerBR test set ----------

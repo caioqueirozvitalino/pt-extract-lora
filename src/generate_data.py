@@ -120,15 +120,27 @@ CONTEXTS = [
     "falei com o atendente ontem, ",
     "estou muito insatisfeita, ",
     "pela {n}ª vez venho aqui: ",
-    # traps from LABELING.md: the pay day and a past payment are NOT fields
-    "recebo dia {payday}, ",
-    "mês passado paguei {paid} e ",
 ]
+# Traps from LABELING.md: the pay day and a past payment are NOT fields. Only used where
+# they read naturally and cannot be mistaken for the amount in dispute.
+TRAP_CONTEXTS = {
+    "renegociar": ["recebo dia {payday}, ", "mês passado paguei {paid} e "],
+    "segunda_via": ["recebo dia {payday}, ", "mês passado paguei {paid} e "],
+    "consultar_saldo": ["recebo dia {payday}, ", "mês passado paguei {paid} e "],
+    "cancelar": ["mês passado paguei {paid} e "],
+    "contestar_cobranca": ["recebo dia {payday}, "],
+    "outro": [],
+}
 CLOSINGS = ["", "", " aguardo retorno.", " obrigado.", " por favor resolvam.", " espero solução urgente."]
 
 # Varied ways to state the fields, so no single phrase marks them.
-DUE_PHRASES = [" com vencimento dia {}", " pra todo dia {}", " vencendo no dia {}", " pro dia {}", " com vencimento em {}/{:02d}"]
-INSTALMENT_PHRASES = [" em {}x", " em {} vezes", " em {} parcelas", " parcelado em {}x", ", {} parcelas"]
+# An existing bill's due day (segunda_via) vs a requested one (renegociar).
+DUE_PHRASES = {
+    "segunda_via": [" com vencimento dia {}", " que vence dia {}", " com vencimento em {}/{:02d}"],
+    "renegociar": [" com vencimento dia {}", " pra todo dia {}", " vencendo no dia {}", " pro dia {}",
+                   " com vencimento em {}/{:02d}"],
+}
+INSTALMENT_PHRASES = [" em {}x", " em {} vezes", " em {} parcelas", " em {} prestações"]
 
 TEMPLATES_V2 = {
     "renegociar": TEMPLATES["renegociar"] + [
@@ -136,6 +148,7 @@ TEMPLATES_V2 = {
         "quero renegociar a dívida do cartão{v}{p}{d}, não consigo pagar à vista",
         "tem desconto pra pagar a dívida{v}{p}{d}?",
         "quero refazer o acordo{v}{p}{d}",
+        "preciso mudar a data do acordo{v}{p}{d}",
         "meu nome está no serasa e quero fazer um acordo{v}{p}{d}",
         "quero renegociar o financiamento{v}{p}{d}",
         "dá pra parcelar o empréstimo atrasado{v}{p}{d}?",
@@ -194,7 +207,7 @@ TEMPLATES_V2 = {
         "quero portabilidade do meu número",
         "vocês fecham no feriado?",
         "como eu aciono o seguro do celular?",
-        "o boleto não abre no meu celular, dá erro no app",
+        "o app dá erro toda vez que eu entro",
         "preciso da cópia da apólice do seguro",
     ],
 }
@@ -207,12 +220,12 @@ def template_message_v2(label, rng):
     p = rng.choice(INSTALMENT_PHRASES).format(label["parcelas"]) if label["parcelas"] is not None else ""
     d = ""
     if label["dia_vencimento"] is not None:
-        d = rng.choice(DUE_PHRASES).format(label["dia_vencimento"], rng.randint(1, 12))
+        d = rng.choice(DUE_PHRASES[label["intent"]]).format(label["dia_vencimento"], rng.randint(1, 12))
     t = rng.choice(TEMPLATES_V2[label["intent"]])
     t = t.replace("{v}", v).replace("{p}", p).replace("{d}", d)
     if t in BARE:
         return typo(rng.choice(OPENERS) + t, rng)
-    ctx = rng.choice(CONTEXTS).format(
+    ctx = rng.choice(CONTEXTS + TRAP_CONTEXTS[label["intent"]]).format(
         anos=rng.randint(2, 20), n=rng.randint(2, 6), proto=rng.randint(10**7, 10**9), ano=rng.randint(2010, 2024),
         payday=rng.randint(1, 28), paid=fmt_valor(float(rng.randint(50, 900)), rng),
     )
