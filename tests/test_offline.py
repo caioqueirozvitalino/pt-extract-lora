@@ -177,6 +177,24 @@ def test_numbers_present():
     assert generate_data.numbers_present("quero parcelar R$ 1.200,50 em 6x", label) is False
 
 
+def test_template_v1_and_v2_keep_every_labelled_number():
+    """Every number in the label must appear in the generated message (no silent label noise)."""
+    rng = random.Random(1)
+    for gen in (generate_data.template_message, generate_data.template_message_v2):
+        for _ in range(3000):
+            label = generate_data.sample_label(rng)
+            msg = gen(label, rng)
+            assert "{" not in msg and "}" not in msg, msg
+            assert generate_data.numbers_present(msg, label), (gen.__name__, label, msg)
+
+
+def test_templates_v2_cover_every_intent_and_extend_v1():
+    assert set(generate_data.TEMPLATES_V2) == set(schema.INTENTS)
+    for intent, v1 in generate_data.TEMPLATES.items():
+        assert generate_data.TEMPLATES_V2[intent][: len(v1)] == v1
+    assert len(generate_data.TEMPLATES_V2["outro"]) >= 15
+
+
 # ---------- real_data: committed labels for the ConsumerBR test set ----------
 
 

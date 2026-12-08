@@ -7,7 +7,8 @@ Two modes:
             Messages whose numbers don't appear in the text are dropped.
 
 Usage:
-  python src/generate_data.py --mode template --n 1500 --out data/train.jsonl
+  python src/generate_data.py --mode template --n 1500 --out data/train.jsonl            # v2 templates
+  python src/generate_data.py --mode template --templates v1 --n 1500 --out data/train.jsonl  # first run
   python src/generate_data.py --mode llm --n 1500 --out data/train.jsonl
 """
 import argparse
@@ -101,6 +102,95 @@ def template_message(label, rng):
     return typo(rng.choice(OPENERS) + t, rng)
 
 
+# ---------- template mode, v2 ----------
+# v1 had only four tiny "outro" lines and only short chat messages. v2 adds, per the
+# rules in data/LABELING.md: varied off-topic requests, look-alikes that are NOT
+# segunda_via (copy of a contract or card), credit-bureau-only complaints (outro),
+# unrecognised contracts and cancellation fines (contestar_cobranca), and longer
+# complaint-style messages with numbers that are not fields (protocols, years, counts).
+
+CONTEXTS = [
+    "",
+    "",
+    "sou cliente há {anos} anos e ",
+    "já liguei {n} vezes e ninguém resolve, ",
+    "protocolo {proto}. ",
+    "desde {ano} tenho conta com vocês e ",
+    "abri reclamação semana passada (protocolo {proto}) e ",
+    "falei com o atendente ontem, ",
+    "estou muito insatisfeita, ",
+    "pela {n}ª vez venho aqui: ",
+]
+CLOSINGS = ["", "", " aguardo retorno.", " obrigado.", " por favor resolvam.", " espero solução urgente."]
+
+TEMPLATES_V2 = {
+    "renegociar": TEMPLATES["renegociar"] + [
+        "gostaria de uma proposta de acordo para quitar o débito{v}{p}{d}",
+        "quero renegociar a dívida do cartão{v}{p}{d}, não consigo pagar à vista",
+        "tem desconto pra pagar a dívida{v}{p}{d}?",
+        "quero refazer o acordo e mudar o vencimento{v}{p}{d}",
+    ],
+    "segunda_via": TEMPLATES["segunda_via"] + [
+        "a fatura{v} não chegou, preciso dela{d}",
+        "me envia o código pix pra pagar a parcela{v}{d}",
+        "não consigo emitir o boleto pelo app{v}{d}, me mandem por email",
+        "preciso do código de barras da fatura{v}{d}",
+    ],
+    "consultar_saldo": TEMPLATES["consultar_saldo"] + [
+        "quero saber o valor total para quitação do meu contrato",
+        "qual o saldo devedor atualizado do financiamento?",
+        "quanto falta pagar do meu acordo?",
+        "me informem o valor exato da dívida, cada atendente fala um valor",
+    ],
+    "contestar_cobranca": TEMPLATES["contestar_cobranca"] + [
+        "estão me cobrando um empréstimo{v} que eu nunca contratei",
+        "apareceu uma tarifa{v} na fatura que eu não autorizei",
+        "já paguei essa parcela{v} e continuam cobrando",
+        "cobraram multa{v} depois que eu já tinha cancelado o plano",
+        "essa dívida{v} não é minha, é de outra pessoa",
+        "a dívida{v} é antiga, está prescrita e continuam cobrando",
+        "o valor cobrado{v} é diferente do que foi combinado no acordo",
+    ],
+    "cancelar": TEMPLATES["cancelar"] + [
+        "quero cancelar meu cartão de crédito e não consigo pelo app",
+        "solicito o cancelamento do seguro que colocaram na minha conta",
+        "quero encerrar minha conta corrente",
+        "cancelem o pacote de serviços, não quero mais",
+        "não reconheço esse seguro e quero que cancelem imediatamente",
+    ],
+    "outro": TEMPLATES["outro"] + [
+        "preciso da cópia do meu contrato",
+        "quero a segunda via do cartão, o meu foi roubado",
+        "meu nome continua no serasa mesmo depois de pagar tudo",
+        "o aplicativo não abre desde ontem",
+        "quero atualizar meu endereço e telefone no cadastro",
+        "a internet está caindo toda hora",
+        "o atendimento de vocês é péssimo, ninguém responde",
+        "meu cartão foi bloqueado sem motivo",
+        "não recebi o produto que comprei",
+        "quero aumentar o limite do cartão",
+        "como faço para mudar a senha do app?",
+        "preciso de um comprovante de quitação para levar no banco",
+        "o técnico não apareceu na visita marcada",
+        "meu pix não caiu na conta",
+        "quero portabilidade do meu número",
+        "vocês fecham no feriado?",
+    ],
+}
+
+
+def template_message_v2(label, rng):
+    v = f" de {fmt_valor(label['valor'], rng)}" if label["valor"] is not None else ""
+    p = f" em {label['parcelas']}{rng.choice(['x', ' vezes', ' parcelas'])}" if label["parcelas"] is not None else ""
+    d = f" com vencimento dia {label['dia_vencimento']}" if label["dia_vencimento"] is not None else ""
+    t = rng.choice(TEMPLATES_V2[label["intent"]])
+    t = t.replace("{v}", v).replace("{p}", p).replace("{d}", d)
+    ctx = rng.choice(CONTEXTS).format(
+        anos=rng.randint(2, 20), n=rng.randint(2, 6), proto=rng.randint(10**7, 10**9), ano=rng.randint(2010, 2024)
+    )
+    return typo(rng.choice(OPENERS) + ctx + t + rng.choice(CLOSINGS), rng)
+
+
 # ---------- llm mode ----------
 
 LLM_PROMPT = """Escreva UMA mensagem de WhatsApp de um cliente brasileiro para uma empresa de cobrança.
@@ -151,6 +241,8 @@ def main():
     ap.add_argument("--n", type=int, default=1500)
     ap.add_argument("--out", default="data/train.jsonl")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--templates", choices=["v1", "v2"], default="v2",
+                    help="template set for --mode template (v1 = the first published run)")
     args = ap.parse_args()
     rng = random.Random(args.seed)
 
@@ -166,7 +258,7 @@ def main():
         while kept < args.n:
             label = sample_label(rng)
             if args.mode == "template":
-                msg = template_message(label, rng)
+                msg = (template_message_v2 if args.templates == "v2" else template_message)(label, rng)
             else:
                 msg = llm_message(label, client, model)
                 if not numbers_present(msg, label):
