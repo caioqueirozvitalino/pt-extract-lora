@@ -1,5 +1,7 @@
 # pt-extract-lora
 
+[![tests](https://github.com/caioqueirozvitalino/pt-extract-lora/actions/workflows/tests.yml/badge.svg)](https://github.com/caioqueirozvitalino/pt-extract-lora/actions/workflows/tests.yml)
+
 Fine-tuning a small open LLM with QLoRA to turn Portuguese customer-service messages into structured JSON, and checking whether it can match a commercial model on accuracy at a fraction of the cost.
 
 ```

@@ -6,3 +6,4 @@ outputs/
 work/
 # rebuilt locally from ConsumerBR, texts are not redistributed
 data/test_real.jsonl
+.pytest_cache/
