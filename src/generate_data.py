@@ -120,27 +120,41 @@ CONTEXTS = [
     "falei com o atendente ontem, ",
     "estou muito insatisfeita, ",
     "pela {n}ª vez venho aqui: ",
+    # traps from LABELING.md: the pay day and a past payment are NOT fields
+    "recebo dia {payday}, ",
+    "mês passado paguei {paid} e ",
 ]
 CLOSINGS = ["", "", " aguardo retorno.", " obrigado.", " por favor resolvam.", " espero solução urgente."]
+
+# Varied ways to state the fields, so no single phrase marks them.
+DUE_PHRASES = [" com vencimento dia {}", " pra todo dia {}", " vencendo no dia {}", " pro dia {}", " com vencimento em {}/{:02d}"]
+INSTALMENT_PHRASES = [" em {}x", " em {} vezes", " em {} parcelas", " parcelado em {}x", ", {} parcelas"]
 
 TEMPLATES_V2 = {
     "renegociar": TEMPLATES["renegociar"] + [
         "gostaria de uma proposta de acordo para quitar o débito{v}{p}{d}",
         "quero renegociar a dívida do cartão{v}{p}{d}, não consigo pagar à vista",
         "tem desconto pra pagar a dívida{v}{p}{d}?",
-        "quero refazer o acordo e mudar o vencimento{v}{p}{d}",
+        "quero refazer o acordo{v}{p}{d}",
+        "meu nome está no serasa e quero fazer um acordo{v}{p}{d}",
+        "quero renegociar o financiamento{v}{p}{d}",
+        "dá pra parcelar o empréstimo atrasado{v}{p}{d}?",
     ],
     "segunda_via": TEMPLATES["segunda_via"] + [
-        "a fatura{v} não chegou, preciso dela{d}",
+        "a fatura{v}{d} não chegou, preciso dela",
         "me envia o código pix pra pagar a parcela{v}{d}",
-        "não consigo emitir o boleto pelo app{v}{d}, me mandem por email",
+        "não consigo emitir pelo app o boleto{v}{d}, me mandem por email",
         "preciso do código de barras da fatura{v}{d}",
+        "preciso de uma cópia do boleto{v}{d}",
+        "me manda a fatura do seguro{v}{d} que não chegou",
     ],
     "consultar_saldo": TEMPLATES["consultar_saldo"] + [
         "quero saber o valor total para quitação do meu contrato",
         "qual o saldo devedor atualizado do financiamento?",
         "quanto falta pagar do meu acordo?",
         "me informem o valor exato da dívida, cada atendente fala um valor",
+        "quanto falta pra quitar meu empréstimo?",
+        "meu nome tá no serasa, quanto eu devo pra vocês?",
     ],
     "contestar_cobranca": TEMPLATES["contestar_cobranca"] + [
         "estão me cobrando um empréstimo{v} que eu nunca contratei",
@@ -150,6 +164,9 @@ TEMPLATES_V2 = {
         "essa dívida{v} não é minha, é de outra pessoa",
         "a dívida{v} é antiga, está prescrita e continuam cobrando",
         "o valor cobrado{v} é diferente do que foi combinado no acordo",
+        "cobraram um seguro{v} que eu não contratei",
+        "me negativaram no serasa por uma dívida{v} que não reconheço",
+        "paguei o boleto{v} e a cobrança continua aparecendo",
     ],
     "cancelar": TEMPLATES["cancelar"] + [
         "quero cancelar meu cartão de crédito e não consigo pelo app",
@@ -157,6 +174,7 @@ TEMPLATES_V2 = {
         "quero encerrar minha conta corrente",
         "cancelem o pacote de serviços, não quero mais",
         "não reconheço esse seguro e quero que cancelem imediatamente",
+        "quero cancelar o empréstimo, me arrependi dentro do prazo",
     ],
     "outro": TEMPLATES["outro"] + [
         "preciso da cópia do meu contrato",
@@ -175,18 +193,28 @@ TEMPLATES_V2 = {
         "meu pix não caiu na conta",
         "quero portabilidade do meu número",
         "vocês fecham no feriado?",
+        "como eu aciono o seguro do celular?",
+        "o boleto não abre no meu celular, dá erro no app",
+        "preciso da cópia da apólice do seguro",
     ],
 }
+# Short chat lines read wrong inside complaint context ("obrigado obrigado."), so they stay bare.
+BARE = set(TEMPLATES["outro"]) | {"vocês fecham no feriado?"}
 
 
 def template_message_v2(label, rng):
     v = f" de {fmt_valor(label['valor'], rng)}" if label["valor"] is not None else ""
-    p = f" em {label['parcelas']}{rng.choice(['x', ' vezes', ' parcelas'])}" if label["parcelas"] is not None else ""
-    d = f" com vencimento dia {label['dia_vencimento']}" if label["dia_vencimento"] is not None else ""
+    p = rng.choice(INSTALMENT_PHRASES).format(label["parcelas"]) if label["parcelas"] is not None else ""
+    d = ""
+    if label["dia_vencimento"] is not None:
+        d = rng.choice(DUE_PHRASES).format(label["dia_vencimento"], rng.randint(1, 12))
     t = rng.choice(TEMPLATES_V2[label["intent"]])
     t = t.replace("{v}", v).replace("{p}", p).replace("{d}", d)
+    if t in BARE:
+        return typo(rng.choice(OPENERS) + t, rng)
     ctx = rng.choice(CONTEXTS).format(
-        anos=rng.randint(2, 20), n=rng.randint(2, 6), proto=rng.randint(10**7, 10**9), ano=rng.randint(2010, 2024)
+        anos=rng.randint(2, 20), n=rng.randint(2, 6), proto=rng.randint(10**7, 10**9), ano=rng.randint(2010, 2024),
+        payday=rng.randint(1, 28), paid=fmt_valor(float(rng.randint(50, 900)), rng),
     )
     return typo(rng.choice(OPENERS) + ctx + t + rng.choice(CLOSINGS), rng)
 
