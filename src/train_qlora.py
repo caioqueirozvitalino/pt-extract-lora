@@ -106,6 +106,17 @@ def main():
         processing_class=tok,
         peft_config=peft_config,
     )
+    if not bf16:
+        # fp16 mixed precision (T4) can only unscale float32 gradients: keep the trainable
+        # LoRA weights in float32, whatever dtype the libraries created them in.
+        for p in trainer.model.parameters():
+            if p.requires_grad and p.dtype != torch.float32:
+                p.data = p.data.float()
+    trainable = {}
+    for p in trainer.model.parameters():
+        if p.requires_grad:
+            trainable[str(p.dtype)] = trainable.get(str(p.dtype), 0) + p.numel()
+    print(f"precision: {'bf16' if bf16 else 'fp16'}; trainable parameters by dtype: {trainable}")
     trainer.train()
     trainer.save_model(args.out)  # saves only the adapter (a few MB)
     with open(os.path.join(args.out, "run_args.json"), "w") as f:
