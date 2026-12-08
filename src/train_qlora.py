@@ -1,4 +1,4 @@
-"""QLoRA fine-tune on the synthetic training set. Runs on a free Colab / Kaggle T4.
+"""QLoRA fine-tune on the synthetic training set. Runs on Colab: L4 or A100 (bf16), or a T4 (fp16).
 
 Usage:
   python src/train_qlora.py --model Qwen/Qwen2.5-1.5B-Instruct --train data/train.jsonl --out outputs/lora
@@ -41,13 +41,18 @@ def main():
     ds = Dataset.from_list([{"messages": to_chat(r["message"], r["label"])} for r in rows])
     split = ds.train_test_split(test_size=args.val_frac, seed=args.seed)
 
-    bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()  # T4: False -> fp16
+    # Native bf16 needs Ampere or newer (compute capability 8+). Recent torch reports bf16 as
+    # "supported" on a T4 through slow emulation, which trl's kernels then reject, so check the GPU.
+    bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8  # T4 (7.5) -> fp16
     compute_dtype = torch.bfloat16 if bf16 else torch.float16
 
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
         device_map="auto",
+        # Load the non-quantized parts (embeddings, norms) in the training dtype too. Without this,
+        # recent transformers load them in bf16 from the model config, which breaks fp16 training on a T4.
+        dtype=compute_dtype,
         quantization_config=BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
