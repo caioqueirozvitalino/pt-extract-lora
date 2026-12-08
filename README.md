@@ -26,7 +26,7 @@ Qwen2.5-1.5B-Instruct, QLoRA r=16, 1,500 template-generated training examples, 2
 | + QLoRA (r=16), merged, v1 data | 100% | 56.5% | 93.8% | 96.9% | 96.3% | 50.9% [43–59%] | 0.97 s |
 | + QLoRA (r=16), merged, v2 data | 100% | 65.8% | 95.7% | 98.8% | 98.1% | 62.1% [55–70%] | 0.93 s |
 
-With v1 data the exact-match intervals already do not overlap the base model's: on real text the fine-tuned model is clearly better (+16.1 points), even though it never saw a real complaint in training. v2 data reaches +11.2 points above v1, but the v1 and v2 intervals overlap, so that gain is suggestive rather than established (see also the caveat below). With v1, not every field improved: `dia_vencimento` dipped from 98.1% to 96.3% (back to 98.1% with v2). The v1 model also invents half as many amounts: a `valor` where the text has none, 20 times for the base model and 10 for v1 (not yet counted for v2).
+With v1 data the exact-match intervals already do not overlap the base model's: on real text the fine-tuned model is clearly better (+16.1 points), even though it never saw a real complaint in training. v2 data reaches +11.2 points above v1, but the v1 and v2 intervals overlap, so that gain is suggestive rather than established (see also the caveat below). With v1, not every field improved: `dia_vencimento` dipped from 98.1% to 96.3% (back to 98.1% with v2). The v1 model also invents half as many amounts: a `valor` where the text has none, 20 times for the base model, 10 for v1 and 7 for v2 (v2 counted on a T4 run, see Error analysis).
 
 **Hand-written messages (10)**: a smoke test only, one message = 10 points.
 
@@ -114,15 +114,15 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 - Training runs in bf16 on Ampere or newer (L4, A100) and in fp16 on a T4. Two things had to be fixed for the T4: recent PyTorch reports bf16 as "supported" on a T4 (through slow emulation), so the scripts now check the GPU generation instead; and fp16 mixed precision can only handle float32 gradients, so the trainable LoRA weights are kept in float32. On a T4, training takes about 8 minutes instead of 3.
 - Colab Pro does not always have an L4 or A100 free; it then silently falls back to a T4 (or refuses to start), so check the runtime before training.
-- Results differ slightly between GPUs: on the T4 (fp16) the base model scores 34.2% exact match instead of 34.8%, and the v2 model 59.0% instead of 62.1%, both well inside their intervals.
+- Results depend on the precision (bf16 on an A100 vs fp16 on a T4, for training and inference). On the same 161 complaints, the base model scores 34.2% exact match on the T4 instead of 34.8%, but the v2 model drops more: 59.0% instead of 62.1%, with 3 outputs that are no longer valid JSON (all on `cancelar` complaints). Compare models only within one precision.
 - Colab drops the runtime, and every file on it, if the browser loses its connection for a while (it happened twice on 8 Dec, once mid-run). Results that only exist in the notebook output are lost with it.
 - Colab's preinstalled `torchao` is too old for `peft`; the notebook uninstalls it.
 
 ## Error analysis
 
-Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets). The base and v1 columns come from the A100 run of 7 Dec; the v2 column from a T4 run on 8 Dec (whose base model gave the same `outro` and `segunda_via` counts and one more dispute-as-cancellation, 25).
+Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets). The base and v1 columns come from the A100 (bf16) run of 7 Dec; the v2 column from a T4 (fp16) run on 8 Dec, whose v2 model scored 59.0% exact match rather than the A100's 62.1%. On that T4 run the base model gave the same `outro` and `segunda_via` counts, one more dispute-as-cancellation (25) and 45.3% intent accuracy instead of 46.6%.
 
-| | base | v1 data | v2 data |
+| | base (A100) | v1 data (A100) | v2 data (T4, fp16) |
 |---|---|---|---|
 | `outro` correct (of 37) | 0 | 1 | **15** |
 | `segunda_via` correct (of 11) | 1 | 8 | 10 |
@@ -130,7 +130,7 @@ Intent errors on the 161 real complaints, counted from the prediction files (no 
 | `contestar_cobranca` predicted as `cancelar` | 24 | 13 | 16 |
 | invented `valor` (gold `null`) | 20 | 10 | 7 |
 
-v2 recovers 15 of 37 `outro` complaints, from 1. This is the change v2 targeted, so it is also where the caveat about designing v2 after seeing this test set matters most. `outro` is still the weakest intent, and `outro` read as `segunda_via` only dropped from 15 to 11. Disputes read as cancellations went slightly up again (13 → 16).
+v2 recovers 15 of 37 `outro` complaints, from 1. This is the change v2 targeted, so it is also where the caveat about designing v2 after seeing this test set matters most. `outro` is still the weakest intent, and `outro` read as `segunda_via` only dropped from 15 to 11. Disputes read as cancellations went from 13 to 16, a difference too small to read much into across two GPUs and precisions.
 
 The points below were written for **v1**:
 
