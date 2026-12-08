@@ -95,7 +95,7 @@ python src/generate_data.py --mode template --n 1500 --out data/train.jsonl
 python src/predict.py --backend hf --model Qwen/Qwen2.5-1.5B-Instruct --out results/pred_base.jsonl
 python src/predict.py --backend anthropic --model claude-haiku-5-5 --price-in X --price-out Y --out results/pred_api.jsonl
 
-# 3. fine-tune (Colab L4: notebooks/colab.ipynb)
+# 3. fine-tune (Colab L4, A100 or T4: notebooks/colab.ipynb)
 python src/train_qlora.py --model Qwen/Qwen2.5-1.5B-Instruct --out outputs/lora
 
 # 4. evaluate
@@ -112,13 +112,27 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 
 ## Known issues
 
-- Training needs an Ampere-or-newer GPU (L4, A100). On a T4, current `trl` fails with a bf16 kernel error. Colab Pro does not always have an L4 free; it then silently falls back to a T4, so check the runtime before training (the 7 and 8 Dec runs used an A100).
+- Training runs in bf16 on Ampere or newer (L4, A100) and in fp16 on a T4. Two things had to be fixed for the T4: recent PyTorch reports bf16 as "supported" on a T4 (through slow emulation), so the scripts now check the GPU generation instead; and fp16 mixed precision can only handle float32 gradients, so the trainable LoRA weights are kept in float32. On a T4, training takes about 8 minutes instead of 3.
+- Colab Pro does not always have an L4 or A100 free; it then silently falls back to a T4 (or refuses to start), so check the runtime before training.
+- Results differ slightly between GPUs: on the T4 (fp16) the base model scores 34.2% exact match instead of 34.8%, and the v2 model 59.0% instead of 62.1%, both well inside their intervals.
 - Colab drops the runtime, and every file on it, if the browser loses its connection for a while (it happened twice on 8 Dec, once mid-run). Results that only exist in the notebook output are lost with it.
 - Colab's preinstalled `torchao` is too old for `peft`; the notebook uninstalls it.
 
 ## Error analysis
 
-**v1 data only** (run of 7 Dec 2026; the v2 breakdown is still to do). Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets):
+Intent errors on the 161 real complaints, counted from the prediction files (no complaint text shown, see Test sets). The base and v1 columns come from the A100 run of 7 Dec; the v2 column from a T4 run on 8 Dec (whose base model gave the same `outro` and `segunda_via` counts and one more dispute-as-cancellation, 25).
+
+| | base | v1 data | v2 data |
+|---|---|---|---|
+| `outro` correct (of 37) | 0 | 1 | **15** |
+| `segunda_via` correct (of 11) | 1 | 8 | 10 |
+| `outro` predicted as `segunda_via` | 5 | 15 | 11 |
+| `contestar_cobranca` predicted as `cancelar` | 24 | 13 | 16 |
+| invented `valor` (gold `null`) | 20 | 10 | 7 |
+
+v2 recovers 15 of 37 `outro` complaints, from 1. This is the change v2 targeted, so it is also where the caveat about designing v2 after seeing this test set matters most. `outro` is still the weakest intent, and `outro` read as `segunda_via` only dropped from 15 to 11. Disputes read as cancellations went slightly up again (13 → 16).
+
+The points below were written for **v1**:
 
 - **`outro` is almost never recovered.** Base model: 0 of 37 correct, spread over `contestar_cobranca` (12), `cancelar` (11), `consultar_saldo` (6) and `segunda_via` (5); fine-tuned: 1 of 37. Fine-tuning on v1 did not fix this, and a likely reason is that v1's template training data had only four tiny `outro` messages ("qual o horário de atendimento?"), unlike real `outro` complaints. It was the biggest single source of error, and the reason for v2.
 - **Disputes read as cancellations.** `contestar_cobranca` predicted as `cancelar`: 24 times for the base model, 13 after fine-tuning.
@@ -132,7 +146,6 @@ python src/evaluate.py --pred base=results/pred_base.jsonl lora=results/pred_lor
 ## What's next
 
 - Quantize the merged model, serve it with vLLM, measure throughput and cost per request.
-- Per-intent breakdown for v2 on the real set (the run that would have printed it lost its runtime), to check whether `outro` itself improved.
 - Label a fresh, held-out slice of ConsumerBR, so changes to the training data are judged on complaints they were not designed against.
 - LLM-written training data (`--mode llm`) as a v3, compared on that held-out slice.
 - Real-world-style data: harder, longer, multi-intent messages.
